@@ -124,7 +124,10 @@
   }
   .modulex-bnt-liste { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
   .modulex-bnt-liste li { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .modulex-bnt-liste .material-symbols-outlined { flex-shrink: 0; font-size: 20px; color: --accent--; }
+  /* 20 Kas 2026 (görev 20261120-060127-s74y): accent YAZI/İKON olarak karo zemininde → accent %55 + yazı rengi %45 («mürekkep»).
+     Yazı rengi zeminle zaten zıt olduğundan karışım açık footer'da koyulaşır, koyu footer'da açılır; birincil orta ton olsa da
+     ≥ 4.5 (kafekahve 2.27 → ~5.1, kolej 2.34 → ~5.1; sarı birincil beyaz karoda 4.8). Düğme zeminleri (accent) değişmedi. */
+  .modulex-bnt-liste .material-symbols-outlined { flex-shrink: 0; font-size: 20px; color: color-mix(in srgb, --accent-- 55%, --text--); }
   .modulex-bnt-adres { padding-block: 10px; line-height: 1.5; }
   .modulex-bnt .modulex-bnt-link {
     display: inline-flex;
@@ -143,7 +146,7 @@
   [dir="rtl"] .modulex-bnt .modulex-bnt-link { background-position: 100% 85%; }
   .modulex-bnt .modulex-bnt-link:hover,
   .modulex-bnt .modulex-bnt-link:focus-visible { background-size: 100% 1px; }
-  .modulex-bnt .modulex-bnt-link[aria-current="page"] { color: --accent--; }
+  .modulex-bnt .modulex-bnt-link[aria-current="page"] { color: color-mix(in srgb, --accent-- 55%, --text--); }
   .modulex-bnt .modulex-bnt-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
   .modulex-bnt-sosyal { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
